@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "module": "None",
+    "target": "ESNext",
+    "checkJs": false
+  },
+  "include": ["**/*.js"]
+}
