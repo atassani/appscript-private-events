@@ -1,9 +1,9 @@
 // File: ClearPrivateEventsOnADate.gs.js
-// Purpose: Clears private events from the specified Google Calendar for a given week based on the date in cell K1 of the 'Private Events To Add' sheet.
+// Purpose: Clears private events from the specified Google Calendar for the week containing the date in cell K1 of the 'Private Events To Add' sheet.
 // Author: Toni Tassani
 
-function clearPrivateEventsOnADate() {
-  var sheet = SpreadsheetApp.getActive().getSheetByName("Private Events To Add");
+function clearPrivateEventsOnTheWeekOfAGivenDate() {
+  var sheet = SpreadsheetApp.getActive().getSheetByName(AppConfig.tabName);
   var dateValue = sheet.getRange('K1').getValue();  
   
   if (!(dateValue instanceof Date)) {
@@ -11,7 +11,7 @@ function clearPrivateEventsOnADate() {
     return;
   }
   
-  // --- Calculate the Monday and Friday of the given week ---
+  // --- Calculate the Monday and Sunday of the given week ---
   var inputDate = new Date(dateValue);
   var day = inputDate.getDay(); // Sunday = 0, Monday = 1, ..., Saturday = 6
   
@@ -23,10 +23,10 @@ function clearPrivateEventsOnADate() {
   var monday = new Date(inputDate.setDate(diffToMonday));
   monday.setHours(0, 0, 0, 0); // Start of Monday
 
-  // Create the Friday date by adding 4 days to Monday
-  var friday = new Date(monday);
-  friday.setDate(monday.getDate() + 4);
-  friday.setHours(23, 59, 59, 999); // End of Friday
+  // Create the Sunday date by adding 6 days to Monday
+  var sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  sunday.setHours(23, 59, 59, 999); // End of Sunday
 
   // --- End of new date calculation logic ---
 
@@ -35,7 +35,7 @@ function clearPrivateEventsOnADate() {
 
   const options = { 
     timeMin: monday.toISOString(), 
-    timeMax: friday.toISOString(), 
+    timeMax: sunday.toISOString(), 
     singleEvents: true, 
     orderBy: 'startTime', 
     maxResults: 250 

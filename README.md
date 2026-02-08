@@ -53,7 +53,7 @@ clasp push
 - In cell C1, add the start time for the events as text, so it starts with a single quote (e.g., `'9:00`).
 - In cell E1, add the number of days from today for the events to be created (e.g., `3`).
 - In cell I1, add the duration for the events in minutes (e.g., `30`).
-- Add images to activate the script. Once the image is on your sheet, Right-click the image. Click the three vertical dots (⋮) in the top right corner of the image. Select Assign script. In the box that appears, type the exact name of the function you wrote in your script (`addPrivateEvents` and `clearPrivateEventsOnADate`). Click OK.
+- Add images to activate the script. Once the image is on your sheet, Right-click the image. Click the three vertical dots (⋮) in the top right corner of the image. Select Assign script. In the box that appears, type the exact name of the function you wrote in your script (`addPrivateEvents` and `clearPrivateEventsOnTheWeekOfAGivenDate`). Click OK.
 - Rename the tab to match the `tabName` in your `config.js` file.
 
 #### Authorize the Script
