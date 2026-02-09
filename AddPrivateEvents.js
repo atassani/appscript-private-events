@@ -24,9 +24,13 @@ function addPrivateEvents() {
 }
 
 function _addEventToCalendar(index, title, timeStart, daysFromToday, colour, duration) {
-  var timeArray = timeStart.split(':');
+  var timeParts = _parseTimeStart(timeStart);
+  if (!timeParts) {
+    SpreadsheetApp.getUi().alert('The value in C1 is not a valid time.');
+    return;
+  }
   var startTime = _addDays(new Date(), daysFromToday);
-  startTime.setHours(timeArray[0], timeArray[1], 0);
+  startTime.setHours(timeParts.hours, timeParts.minutes, 0);
   startTime.setMinutes(startTime.getMinutes() + index*duration);
   var endTime = new Date(startTime.getTime());
   endTime.setMinutes(endTime.getMinutes() + duration);
@@ -43,7 +47,24 @@ function _addEventToCalendar(index, title, timeStart, daysFromToday, colour, dur
     transparency: "transparent"
   };
   Calendar.Events.patch(changes, calendarId, eventId);
-}  
+}
+
+function _parseTimeStart(value) {
+  if (value instanceof Date) {
+    return { hours: value.getHours(), minutes: value.getMinutes() };
+  }
+  if (typeof value === 'string') {
+    var trimmed = value.trim();
+    if (!trimmed) return null;
+    var timeArray = trimmed.split(':');
+    if (timeArray.length < 2) return null;
+    var hours = parseInt(timeArray[0], 10);
+    var minutes = parseInt(timeArray[1], 10);
+    if (isNaN(hours) || isNaN(minutes)) return null;
+    return { hours: hours, minutes: minutes };
+  }
+  return null;
+}
 
 function _addDays(date, days) {
   var result = new Date(date);
