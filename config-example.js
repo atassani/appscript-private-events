@@ -1,4 +1,5 @@
 const AppConfig = {
     calendarId: "CALENDAR_ID",
-    tabName: "TAB_NAME"
+    tabNamePrivateEvents: "TAB_NAME_PRIVATE_EVENTS",
+    tabNameEvents: "TAB_NAME_EVENTS"
 };

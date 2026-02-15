@@ -3,7 +3,7 @@
 // Author: Toni Tassani
 
 function clearPrivateEventsOnTheWeekOfAGivenDate() {
-  var sheet = SpreadsheetApp.getActive().getSheetByName(AppConfig.tabName);
+  var sheet = SpreadsheetApp.getActive().getSheetByName(AppConfig.tabNamePrivateEvents);
   var dateValue = sheet.getRange('K1').getValue();  
   
   if (!(dateValue instanceof Date)) {

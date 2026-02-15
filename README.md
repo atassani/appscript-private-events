@@ -2,7 +2,7 @@
 
 ## Overview
 
-Automates the creation of private events in Google Calendar defined in a Google Sheet.
+Automates the creation of private events and manages calendar events (create/update/delete) from a Google Sheet.
 
 ## How to Update the Code in AppScripts Using clasp
 
@@ -47,14 +47,30 @@ clasp clone <scriptId>
 clasp push
 ```
 
-#### Cofingure the Spreadsheet
+#### Configure the Spreadsheet
 
+Private events tab (for `addPrivateEvents` and `clearPrivateEventsOnTheWeekOfAGivenDate`):
+- Rename the tab to match `AppConfig.tabNamePrivateEvents` in `config.js`.
 - In column A, starting from row 2, add the event titles.
 - In cell C1, add the start time for the events as text (e.g., `'9:00`) or as a time value.
 - In cell E1, add the number of days from today for the events to be created (e.g., `3`).
 - In cell I1, add the duration for the events in minutes (e.g., `30`).
-- Add images to activate the script. Once the image is on your sheet, Right-click the image. Click the three vertical dots (⋮) in the top right corner of the image. Select Assign script. In the box that appears, type the exact name of the function you wrote in your script (`addPrivateEvents` and `clearPrivateEventsOnTheWeekOfAGivenDate`). Click OK.
-- Rename the tab to match the `tabName` in your `config.js` file.
+
+Events management tab (for `manageEvents`):
+- Rename the tab to match `AppConfig.tabNameEvents` in `config.js`.
+- In cell K1, put the Calendar ID to update.
+- The script writes progress status to cell K10.
+- Columns starting at A (row 2 and below):
+  - A: Date
+  - B: Start Time
+  - C: End Time
+  - D: Title
+  - E: Description
+  - F: Action (`UPSERT`, `NEW`, `INSERT`, `UPDATE`, `DELETE`)
+  - G: Id
+  - H: Hash (autofilled by the script)
+
+Add images to activate the script. Once the image is on your sheet, Right-click the image. Click the three vertical dots (⋮) in the top right corner of the image. Select Assign script. In the box that appears, type the exact name of the function you wrote in your script (`addPrivateEvents`, `clearPrivateEventsOnTheWeekOfAGivenDate`, and `manageEvents`). Click OK.
 
 #### Authorize the Script
 

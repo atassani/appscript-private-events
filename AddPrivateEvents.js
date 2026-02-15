@@ -3,9 +3,9 @@
 // Author: Toni Tassani
 
 function addPrivateEvents() {
-  var sheet = SpreadsheetApp.getActive().getSheetByName(AppConfig.tabName);
+  var sheet = SpreadsheetApp.getActive().getSheetByName(AppConfig.tabNamePrivateEvents);
   console.log("Adding events to calendar: " + AppConfig.calendarId);
-  console.log("Using sheet: " + AppConfig.tabName);
+  console.log("Using sheet: " + AppConfig.tabNamePrivateEvents);
   console.log("Sheet URL: " + SpreadsheetApp.getActive().getUrl());
   console.log("Sheet: " + sheet.getName());
   var timeStart = sheet.getRange('C1').getValue(); 
