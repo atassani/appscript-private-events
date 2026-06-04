@@ -5,6 +5,7 @@
 function clearPrivateEventsOnTheWeekOfAGivenDate() {
   var sheet = SpreadsheetApp.getActive().getSheetByName(AppConfig.tabNamePrivateEvents);
   var dateValue = sheet.getRange('K1').getValue();  
+  var yellowColorId = '5';
   
   if (!(dateValue instanceof Date)) {
     SpreadsheetApp.getUi().alert('The value in K1 is not a valid date.');
@@ -43,14 +44,28 @@ function clearPrivateEventsOnTheWeekOfAGivenDate() {
   
     try {
     const eventList = Calendar.Events.list(calendarId, options);
+    const events = eventList.items || [];
 
-    if (eventList.items.length === 0) {
+    if (events.length === 0) {
       console.log('No events found for the week of ' + monday.toLocaleDateString());
       return;
     }
 
-    eventList.items.forEach(event => {
+    events.forEach(event => {
       try {
+        if (event.visibility !== 'private' || event.colorId !== yellowColorId) {
+          console.log(
+            'Skipped event: "' +
+              event.summary +
+              '" (visibility=' +
+              event.visibility +
+              ', colorId=' +
+              event.colorId +
+              ')'
+          );
+          return;
+        }
+
         Calendar.Events.remove(calendarId, event.id);
         console.log(`Deleted event: "${event.summary}"`);
       } catch (err) {
