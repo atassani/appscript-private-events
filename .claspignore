@@ -1,1 +1,8 @@
 config-example.js
+README.md
+jsconfig.json
+package.json
+package-lock.json
+node_modules/**
+.git/**
+.gitignore
